@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Default expense categories -->
+    <string name="category_food_dining">Food &amp; Dining</string>
+    <string name="category_groceries">Groceries</string>
+    <string name="category_transportation">Transportation</string>
+    <string name="category_shopping">Shopping</string>
+    <string name="category_bills">Bills &amp; Utilities</string>
+    <string name="category_housing">Housing</string>
+    <string name="category_entertainment">Entertainment</string>
+    <string name="category_health">Health</string>
+    <string name="category_education">Education</string>
+    <string name="category_family">Family</string>
+    <string name="category_pets">Pets</string>
+    <string name="category_personal">Personal Care</string>
+    <string name="category_other_expense">Other</string>
+
+    <!-- Default income categories -->
+    <string name="category_income_salary">Salary</string>
+    <string name="category_income_bonus">Bonus</string>
+    <string name="category_income_gift">Gifts</string>
+    <string name="category_income_investment">Investment</string>
+    <string name="category_other_income">Other Income</string>
+</resources>

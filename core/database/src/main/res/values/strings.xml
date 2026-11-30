@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Danh mục chi tiêu mặc định -->
+    <string name="category_food_dining">Ăn uống</string>
+    <string name="category_groceries">Đi chợ</string>
+    <string name="category_transportation">Di chuyển</string>
+    <string name="category_shopping">Mua sắm</string>
+    <string name="category_bills">Hóa đơn</string>
+    <string name="category_housing">Nhà cửa</string>
+    <string name="category_entertainment">Giải trí</string>
+    <string name="category_health">Sức khỏe</string>
+    <string name="category_education">Giáo dục</string>
+    <string name="category_family">Gia đình</string>
+    <string name="category_pets">Thú cưng</string>
+    <string name="category_personal">Cá nhân</string>
+    <string name="category_other_expense">Khác</string>
+
+    <!-- Danh mục thu nhập mặc định -->
+    <string name="category_income_salary">Tiền lương</string>
+    <string name="category_income_bonus">Tiền thưởng</string>
+    <string name="category_income_gift">Quà tặng</string>
+    <string name="category_income_investment">Đầu tư</string>
+    <string name="category_other_income">Thu khác</string>
+</resources>
