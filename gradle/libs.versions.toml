@@ -18,7 +18,7 @@ detekt = "1.23.8"
 spotless = "8.10.4"
 
 # Thư viện Kotlin & AndroidX
-coroutines = "1.11.1"
+coroutines = "1.11.0"
 serializationJson = "1.11.0"
 navigation3 = "1.3.0-alpha02"
 datastore = "1.2.1"
@@ -89,6 +89,7 @@ hilt-gradlePlugin = { group = "com.google.dagger", name = "hilt-android-gradle-p
 
 detekt-gradlePlugin = { group = "io.gitlab.arturbosch.detekt", name = "detekt-gradle-plugin", version.ref = "detekt" }
 compose-rules-detekt = { group = "io.nlopez.compose.rules", name = "detekt", version.ref = "composeRules" }
+androidx-room-testing = { group = "androidx.room", name = "room-testing", version.ref = "room" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
