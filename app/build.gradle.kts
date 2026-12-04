@@ -1,5 +1,6 @@
 plugins {
     id("chitieu.android.application")
+    id("chitieu.android.hilt")
     alias(libs.plugins.kotlin.compose)
 }
 
@@ -31,6 +32,7 @@ android {
 dependencies {
     implementation(platform(libs.androidx.compose.bom))
     implementation(project(":core:designsystem"))
+    implementation(project(":core:data"))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.compose.ui)

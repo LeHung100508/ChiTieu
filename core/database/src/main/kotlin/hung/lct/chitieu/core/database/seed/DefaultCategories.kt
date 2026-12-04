@@ -1,7 +1,5 @@
 package hung.lct.chitieu.core.database.seed
 
-import androidx.annotation.StringRes
-import hung.lct.chitieu.core.database.R
 import hung.lct.chitieu.core.database.model.CategoryEntity
 import hung.lct.chitieu.core.model.CategoryType
 
@@ -33,7 +31,6 @@ object DefaultCategories {
         val icon: String,
         val color: Long,
         val sortOrder: Int,
-        @get:StringRes val nameRes: Int,
     )
 
     private val specs: List<SeedSpec> = listOf(
@@ -43,7 +40,6 @@ object DefaultCategories {
             icon = "restaurant",
             color = COLOR_FOOD_DINING,
             sortOrder = 1,
-            nameRes = R.string.category_food_dining,
         ),
         SeedSpec(
             seedKey = "groceries",
@@ -51,7 +47,6 @@ object DefaultCategories {
             icon = "shopping_cart",
             color = COLOR_GROCERIES,
             sortOrder = 2,
-            nameRes = R.string.category_groceries,
         ),
         SeedSpec(
             seedKey = "transportation",
@@ -59,7 +54,6 @@ object DefaultCategories {
             icon = "directions_car",
             color = COLOR_TRANSPORTATION,
             sortOrder = 3,
-            nameRes = R.string.category_transportation,
         ),
         SeedSpec(
             seedKey = "shopping",
@@ -67,7 +61,6 @@ object DefaultCategories {
             icon = "shopping_bag",
             color = COLOR_SHOPPING,
             sortOrder = 4,
-            nameRes = R.string.category_shopping,
         ),
         SeedSpec(
             seedKey = "bills",
@@ -75,7 +68,6 @@ object DefaultCategories {
             icon = "receipt_long",
             color = COLOR_BILLS,
             sortOrder = 5,
-            nameRes = R.string.category_bills,
         ),
         SeedSpec(
             seedKey = "housing",
@@ -83,7 +75,6 @@ object DefaultCategories {
             icon = "home",
             color = COLOR_HOUSING,
             sortOrder = 6,
-            nameRes = R.string.category_housing,
         ),
         SeedSpec(
             seedKey = "entertainment",
@@ -91,7 +82,6 @@ object DefaultCategories {
             icon = "movie",
             color = COLOR_ENTERTAINMENT,
             sortOrder = 7,
-            nameRes = R.string.category_entertainment,
         ),
         SeedSpec(
             seedKey = "health",
@@ -99,7 +89,6 @@ object DefaultCategories {
             icon = "medical_services",
             color = COLOR_HEALTH,
             sortOrder = 8,
-            nameRes = R.string.category_health,
         ),
         SeedSpec(
             seedKey = "education",
@@ -107,7 +96,6 @@ object DefaultCategories {
             icon = "school",
             color = COLOR_EDUCATION,
             sortOrder = 9,
-            nameRes = R.string.category_education,
         ),
         SeedSpec(
             seedKey = "family",
@@ -115,7 +103,6 @@ object DefaultCategories {
             icon = "family_restroom",
             color = COLOR_FAMILY,
             sortOrder = 10,
-            nameRes = R.string.category_family,
         ),
         SeedSpec(
             seedKey = "pets",
@@ -123,7 +110,6 @@ object DefaultCategories {
             icon = "pets",
             color = COLOR_PETS,
             sortOrder = 11,
-            nameRes = R.string.category_pets,
         ),
         SeedSpec(
             seedKey = "personal",
@@ -131,7 +117,6 @@ object DefaultCategories {
             icon = "face",
             color = COLOR_PERSONAL,
             sortOrder = 12,
-            nameRes = R.string.category_personal,
         ),
         SeedSpec(
             seedKey = "other_expense",
@@ -139,7 +124,6 @@ object DefaultCategories {
             icon = "more_horiz",
             color = COLOR_OTHER_EXPENSE,
             sortOrder = 13,
-            nameRes = R.string.category_other_expense,
         ),
         SeedSpec(
             seedKey = "income_salary",
@@ -147,7 +131,6 @@ object DefaultCategories {
             icon = "payments",
             color = COLOR_INCOME_SALARY,
             sortOrder = 1,
-            nameRes = R.string.category_income_salary,
         ),
         SeedSpec(
             seedKey = "income_bonus",
@@ -155,7 +138,6 @@ object DefaultCategories {
             icon = "card_giftcard",
             color = COLOR_INCOME_BONUS,
             sortOrder = 2,
-            nameRes = R.string.category_income_bonus,
         ),
         SeedSpec(
             seedKey = "income_gift",
@@ -163,7 +145,6 @@ object DefaultCategories {
             icon = "redeem",
             color = COLOR_INCOME_GIFT,
             sortOrder = 3,
-            nameRes = R.string.category_income_gift,
         ),
         SeedSpec(
             seedKey = "income_investment",
@@ -171,7 +152,6 @@ object DefaultCategories {
             icon = "trending_up",
             color = COLOR_INCOME_INVESTMENT,
             sortOrder = 4,
-            nameRes = R.string.category_income_investment,
         ),
         SeedSpec(
             seedKey = "other_income",
@@ -179,7 +159,6 @@ object DefaultCategories {
             icon = "attach_money",
             color = COLOR_OTHER_INCOME,
             sortOrder = 5,
-            nameRes = R.string.category_other_income,
         ),
     )
 
@@ -193,9 +172,4 @@ object DefaultCategories {
             sortOrder = spec.sortOrder,
         )
     }
-
-    private val nameResByKey: Map<String, Int> = specs.associate { it.seedKey to it.nameRes }
-
-    @StringRes
-    fun nameResFor(seedKey: String?): Int? = nameResByKey[seedKey]
 }
