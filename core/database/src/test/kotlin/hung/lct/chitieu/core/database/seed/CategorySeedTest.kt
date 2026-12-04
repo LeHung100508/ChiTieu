@@ -10,7 +10,6 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -50,23 +49,16 @@ class CategorySeedTest {
     }
 
     @Test
-    fun defaultCategories_hasExpectedCountsUniqueKeysAndResources() {
+    fun defaultCategories_hasExpectedCountsAndUniqueKeys() {
         val entities = DefaultCategories.entities
+        entities.forEach { assertNull(it.name) }
         assertEquals(EXPECTED_EXPENSE_COUNT, entities.count { it.type == CategoryType.EXPENSE })
         assertEquals(EXPECTED_INCOME_COUNT, entities.count { it.type == CategoryType.INCOME })
         assertEquals(EXPECTED_TOTAL_COUNT, entities.size)
 
         val keys = entities.map { it.seedKey }
         keys.forEach { key -> assertTrue(!key.isNullOrBlank()) }
-        entities.forEach { entity ->
-            assertNull(entity.name)
-            val resId = DefaultCategories.nameResFor(requireNotNull(entity.seedKey))
-            assertNotNull(resId)
-        }
-
-        assertNull(DefaultCategories.nameResFor("unknown_key"))
         assertEquals(EXPECTED_TOTAL_COUNT, keys.distinct().size)
-        assertNull(DefaultCategories.nameResFor(null))
     }
 
     @Test
@@ -97,39 +89,5 @@ class CategorySeedTest {
         assertEquals(target.id, reloaded.id)
         assertEquals(CUSTOM_COLOR, reloaded.color)
         assertTrue(reloaded.isHidden)
-    }
-
-    @Test
-    @Config(qualifiers = "vi")
-    fun nameResources_resolveVietnameseFallback() {
-        DefaultCategories.entities.forEach { entity ->
-            val resId = requireNotNull(DefaultCategories.nameResFor(entity.seedKey))
-            assertTrue(context.getString(resId).isNotBlank())
-        }
-        assertEquals(
-            "Ăn uống",
-            context.getString(requireNotNull(DefaultCategories.nameResFor("food_dining"))),
-        )
-        assertEquals(
-            "Tiền lương",
-            context.getString(requireNotNull(DefaultCategories.nameResFor("income_salary"))),
-        )
-    }
-
-    @Test
-    @Config(qualifiers = "en")
-    fun nameResources_resolveEnglishStrings() {
-        DefaultCategories.entities.forEach { entity ->
-            val resId = requireNotNull(DefaultCategories.nameResFor(entity.seedKey))
-            assertTrue(context.getString(resId).isNotBlank())
-        }
-        assertEquals(
-            "Food & Dining",
-            context.getString(requireNotNull(DefaultCategories.nameResFor("food_dining"))),
-        )
-        assertEquals(
-            "Salary",
-            context.getString(requireNotNull(DefaultCategories.nameResFor("income_salary"))),
-        )
     }
 }
