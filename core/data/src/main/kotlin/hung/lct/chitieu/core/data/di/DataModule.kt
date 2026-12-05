@@ -12,9 +12,11 @@ import hung.lct.chitieu.core.data.repository.OfflineFirstCategoryRepository
 import hung.lct.chitieu.core.data.repository.OfflineFirstKeywordRuleRepository
 import hung.lct.chitieu.core.data.repository.OfflineFirstTransactionRepository
 import hung.lct.chitieu.core.data.repository.OfflineFirstTransactionStatsRepository
+import hung.lct.chitieu.core.data.repository.OfflineFirstUserDataRepository
 import hung.lct.chitieu.core.data.repository.OfflineFirstWalletRepository
 import hung.lct.chitieu.core.data.repository.TransactionRepository
 import hung.lct.chitieu.core.data.repository.TransactionStatsRepository
+import hung.lct.chitieu.core.data.repository.UserDataRepository
 import hung.lct.chitieu.core.data.repository.WalletRepository
 
 @Module
@@ -40,4 +42,7 @@ abstract class DataModule {
 
     @Binds
     abstract fun bindBudgetRepository(impl: OfflineFirstBudgetRepository): BudgetRepository
+
+    @Binds
+    abstract fun bindUserDataRepository(impl: OfflineFirstUserDataRepository): UserDataRepository
 }
