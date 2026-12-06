@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Điều hướng chung Onboarding -->
+    <string name="onboarding_skip">Bỏ qua</string>
+    <string name="onboarding_start">Bắt đầu</string>
+    <string name="onboarding_next">Tiếp tục</string>
+    <string name="onboarding_back">Quay lại</string>
+    <string name="onboarding_finish">Hoàn tất</string>
+    <string name="onboarding_saving">Đang lưu…</string>
+    <string name="onboarding_step_indicator_content_description">Bước %1$d trên %2$d</string>
+
+    <!-- Bước 1: Giới thiệu -->
+    <string name="onboarding_welcome_title">Ghi chi tiêu bằng một câu</string>
+    <string name="onboarding_welcome_subtitle">Gõ \"phở 45k\" là xong.</string>
+    <string name="onboarding_welcome_illustration_content_description">Minh họa ghi chi tiêu bằng một câu</string>
+
+    <!-- Bước 2: Tạo ví đầu tiên -->
+    <string name="onboarding_wallet_title">Tạo ví đầu tiên</string>
+    <string name="onboarding_wallet_subtitle">Đặt tên ví và số dư hiện tại để bắt đầu theo dõi.</string>
+    <string name="onboarding_wallet_default_name">Tiền mặt</string>
+    <string name="onboarding_wallet_name_label">Tên ví</string>
+    <string name="onboarding_wallet_name_placeholder">Ví dụ: Tiền mặt</string>
+    <string name="onboarding_wallet_name_error">Vui lòng nhập tên ví</string>
+    <string name="onboarding_wallet_balance_label">Số dư hiện tại (₫)</string>
+    <string name="onboarding_wallet_balance_placeholder">0</string>
+    <string name="onboarding_save_error">Không thể lưu thông tin ví. Vui lòng thử lại.</string>
+
+    <!-- Bước 3: Thử câu mẫu -->
+    <string name="onboarding_sample_title">Thử gõ một câu mẫu</string>
+    <string name="onboarding_sample_subtitle">Ứng dụng tự tách số tiền và danh mục ngay khi bạn gõ.</string>
+    <string name="onboarding_sample_default_text">phở 45k, cafe 29k</string>
+    <string name="onboarding_sample_input_label">Câu thử nghiệm</string>
+    <string name="onboarding_sample_input_placeholder">Ví dụ: phở 45k, cafe 29k</string>
+    <string name="onboarding_sample_chip_1">phở 45k</string>
+    <string name="onboarding_sample_chip_2">cafe 29k</string>
+    <string name="onboarding_sample_chip_3">grab 62k</string>
+    <string name="onboarding_sample_preview_title">Nháp (%1$d)</string>
+    <string name="onboarding_sample_preview_empty">Gõ một khoản chi kèm số tiền (vd. \"phở 45k\") để xem bản nháp.</string>
+    <string name="onboarding_sample_preview_note">Đây chỉ là bản xem trước, chưa lưu vào sổ chi tiêu.</string>
+    <string name="onboarding_sample_type_expense">Chi</string>
+    <string name="onboarding_sample_type_income">Thu</string>
+    <string name="onboarding_sample_type_transfer">Chuyển</string>
+</resources>

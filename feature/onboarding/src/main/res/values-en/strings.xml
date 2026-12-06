@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common Onboarding navigation -->
+    <string name="onboarding_skip">Skip</string>
+    <string name="onboarding_start">Get started</string>
+    <string name="onboarding_next">Continue</string>
+    <string name="onboarding_back">Back</string>
+    <string name="onboarding_finish">Finish</string>
+    <string name="onboarding_saving">Saving…</string>
+    <string name="onboarding_step_indicator_content_description">Step %1$d of %2$d</string>
+
+    <!-- Step 1: Welcome -->
+    <string name="onboarding_welcome_title">Log expenses in one sentence</string>
+    <string name="onboarding_welcome_subtitle">Just type \"phở 45k\" and you\'re done.</string>
+    <string name="onboarding_welcome_illustration_content_description">Illustration of logging expenses in one sentence</string>
+
+    <!-- Step 2: First wallet -->
+    <string name="onboarding_wallet_title">Create your first wallet</string>
+    <string name="onboarding_wallet_subtitle">Name your wallet and enter its current balance to get started.</string>
+    <string name="onboarding_wallet_default_name">Cash</string>
+    <string name="onboarding_wallet_name_label">Wallet name</string>
+    <string name="onboarding_wallet_name_placeholder">e.g. Cash</string>
+    <string name="onboarding_wallet_name_error">Please enter a wallet name</string>
+    <string name="onboarding_wallet_balance_label">Current balance (₫)</string>
+    <string name="onboarding_wallet_balance_placeholder">0</string>
+    <string name="onboarding_save_error">Could not save wallet. Please try again.</string>
+
+    <!-- Step 3: Try sample sentence -->
+    <string name="onboarding_sample_title">Try a sample sentence</string>
+    <string name="onboarding_sample_subtitle">The app parses amounts and categories as you type.</string>
+    <string name="onboarding_sample_default_text">phở 45k, cafe 29k</string>
+    <string name="onboarding_sample_input_label">Sample sentence</string>
+    <string name="onboarding_sample_input_placeholder">e.g. phở 45k, cafe 29k</string>
+    <string name="onboarding_sample_chip_1">phở 45k</string>
+    <string name="onboarding_sample_chip_2">cafe 29k</string>
+    <string name="onboarding_sample_chip_3">grab 62k</string>
+    <string name="onboarding_sample_preview_title">Draft (%1$d)</string>
+    <string name="onboarding_sample_preview_empty">Type an expense with an amount (e.g. \"phở 45k\") to preview a draft.</string>
+    <string name="onboarding_sample_preview_note">Preview only — not saved to your transactions.</string>
+    <string name="onboarding_sample_type_expense">Expense</string>
+    <string name="onboarding_sample_type_income">Income</string>
+    <string name="onboarding_sample_type_transfer">Transfer</string>
+</resources>
