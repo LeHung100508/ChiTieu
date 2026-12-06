@@ -32,7 +32,6 @@ import hung.lct.chitieu.core.designsystem.component.AmountType
 import hung.lct.chitieu.core.designsystem.component.ChiTieuChip
 import hung.lct.chitieu.core.parser.ParsedClause
 import hung.lct.chitieu.core.ui.category.CategoryNameResources
-import kotlin.collections.forEach
 
 @Composable
 internal fun SampleStepContent(

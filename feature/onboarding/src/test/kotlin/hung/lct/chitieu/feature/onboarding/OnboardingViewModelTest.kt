@@ -1,6 +1,7 @@
 package hung.lct.chitieu.feature.onboarding
 
 import app.cash.turbine.test
+import hung.lct.chitieu.core.data.repository.UserDataRepository
 import hung.lct.chitieu.core.data.repository.WalletRepository
 import hung.lct.chitieu.core.model.Money
 import hung.lct.chitieu.core.model.Wallet
@@ -26,14 +27,12 @@ import java.time.Clock
 import java.time.Instant
 import java.time.ZoneId
 
-private const val STEP_WELCOME = 0
-private const val STEP_WALLET = 1
-private const val STEP_SAMPLE = 2
 private const val PHO_AMOUNT = 45_000L
 private const val CAFE_AMOUNT = 29_000L
 private const val INITIAL_BALANCE = 500_000L
 private const val MAX_BALANCE_DIGITS = 15
 private const val EXCEEDED_BALANCE_DIGITS = 20
+private const val DEFAULT_WALLET_NAME = "Tiền mặt"
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class OnboardingViewModelTest {
@@ -53,11 +52,7 @@ class OnboardingViewModelTest {
         Dispatchers.setMain(testDispatcher)
         walletRepository = FakeWalletRepository()
         userDataRepository = FakeUserDataRepository()
-        viewModel = OnboardingViewModel(
-            walletRepository = walletRepository,
-            userDataRepository = userDataRepository,
-            clock = fixedClock,
-        )
+        viewModel = createViewModel()
     }
 
     @After
@@ -68,28 +63,32 @@ class OnboardingViewModelTest {
     @Test
     fun `step navigation validates wallet name before advancing and supports back`() = runTest {
         viewModel.uiState.test {
-            assertEquals(STEP_WELCOME, awaitItem().currentStep)
+            assertEquals(OnboardingStep.WELCOME, awaitItem().currentStep)
 
             viewModel.onNextStep()
-            assertEquals(STEP_WALLET, awaitItem().currentStep)
+            assertEquals(OnboardingStep.WALLET, awaitItem().currentStep)
 
-            // Tên ví trống/khoảng trắng -> giữ nguyên bước và bật lỗi
             viewModel.onWalletNameChange("   ")
             assertEquals("   ", awaitItem().walletName)
             viewModel.onNextStep()
             val errorState = awaitItem()
-            assertEquals(STEP_WALLET, errorState.currentStep)
+            assertEquals(OnboardingStep.WALLET, errorState.currentStep)
             assertTrue(errorState.walletNameError)
 
-            // Nhập tên hợp lệ -> xóa lỗi và đi tiếp, rồi quay lại
-            viewModel.onWalletNameChange("Tiền mặt")
+            viewModel.onWalletNameChange(DEFAULT_WALLET_NAME)
             assertFalse(awaitItem().walletNameError)
             viewModel.onNextStep()
-            assertEquals(STEP_SAMPLE, awaitItem().currentStep)
+            assertEquals(OnboardingStep.SAMPLE, awaitItem().currentStep)
 
             viewModel.onPreviousStep()
-            assertEquals(STEP_WALLET, awaitItem().currentStep)
+            assertEquals(OnboardingStep.WALLET, awaitItem().currentStep)
         }
+    }
+
+    @Test
+    fun `onPreviousStep on welcome step stays on welcome`() {
+        viewModel.onPreviousStep()
+        assertEquals(OnboardingStep.WELCOME, viewModel.uiState.value.currentStep)
     }
 
     @Test
@@ -104,8 +103,9 @@ class OnboardingViewModelTest {
     @Test
     fun `onSampleInputChange parses clauses for preview without persisting`() = runTest {
         viewModel.onSampleInputChange("phở 45k, cafe 29k")
-        val clauses = viewModel.uiState.value.previewClauses
-        assertEquals(listOf(PHO_AMOUNT, CAFE_AMOUNT), clauses.map { it.amount.value })
+        val state = viewModel.uiState.value
+        assertEquals("phở 45k, cafe 29k", state.sampleInput)
+        assertEquals(listOf(PHO_AMOUNT, CAFE_AMOUNT), state.previewClauses.map { it.amount.value })
         assertTrue(walletRepository.observeWalletsWithBalance().first().isEmpty())
 
         viewModel.onSampleInputChange("   ")
@@ -121,27 +121,30 @@ class OnboardingViewModelTest {
         assertTrue(viewModel.uiState.value.isCompleted)
         assertFalse(viewModel.uiState.value.isSaving)
 
-        val wallet = walletRepository.observeWalletsWithBalance().first()
-        assertEquals(1, wallet.size)
-        assertEquals("Ví chính", wallet.first().wallet.name)
-        assertEquals(Money(INITIAL_BALANCE), wallet.first().wallet.initialBalance)
+        val wallets = walletRepository.observeWalletsWithBalance().first()
+        assertEquals(1, wallets.size)
+        assertEquals("Ví chính", wallets.first().wallet.name)
+        assertEquals(Money(INITIAL_BALANCE), wallets.first().wallet.initialBalance)
 
         val prefs = userDataRepository.userPreferences.first()
-        assertEquals(wallet.first().wallet.id, prefs.defaultWalletId)
+        assertEquals(wallets.first().wallet.id, prefs.defaultWalletId)
         assertTrue(prefs.onboardingCompleted)
     }
 
     @Test
-    fun `skipOnboarding marks completed without creating wallet`() = runTest {
-        viewModel.skipOnboarding()
+    fun `skipOnboarding creates default wallet and sets it as default`() = runTest {
+        viewModel.skipOnboarding(DEFAULT_WALLET_NAME)
 
         assertTrue(viewModel.uiState.value.isCompleted)
         assertFalse(viewModel.uiState.value.isSaving)
 
-        val wallet = walletRepository.observeWalletsWithBalance().first()
-        assertTrue(wallet.isEmpty())
+        val wallets = walletRepository.observeWalletsWithBalance().first()
+        assertEquals(1, wallets.size)
+        assertEquals(DEFAULT_WALLET_NAME, wallets.first().wallet.name)
+        assertEquals(Money.ZERO, wallets.first().wallet.initialBalance)
 
         val prefs = userDataRepository.userPreferences.first()
+        assertEquals(wallets.first().wallet.id, prefs.defaultWalletId)
         assertTrue(prefs.onboardingCompleted)
     }
 
@@ -156,17 +159,55 @@ class OnboardingViewModelTest {
             override suspend fun upsertWallet(wallet: Wallet): Long = error("Write failed")
             override suspend fun setWalletArchived(id: Long, archived: Boolean) = Unit
         }
-        val failingViewModel = OnboardingViewModel(
-            walletRepository = failingWalletRepo,
-            userDataRepository = userDataRepository,
-            clock = fixedClock,
-        )
+        val failingViewModel = createViewModel(walletRepo = failingWalletRepo)
 
-        failingViewModel.onWalletNameChange("Tiền mặt")
+        failingViewModel.onWalletNameChange(DEFAULT_WALLET_NAME)
         failingViewModel.completeOnboarding()
 
         assertFalse(failingViewModel.uiState.value.isSaving)
         assertTrue(failingViewModel.uiState.value.saveError)
         assertFalse(failingViewModel.uiState.value.isCompleted)
+    }
+
+    @Test
+    fun `retry after preferences failure reuses created wallet`() = runTest {
+        val flakyUserData = FailOnceUserDataRepository(FakeUserDataRepository())
+        val retryViewModel = createViewModel(userData = flakyUserData)
+        retryViewModel.onWalletNameChange(DEFAULT_WALLET_NAME)
+
+        retryViewModel.completeOnboarding()
+        assertTrue(retryViewModel.uiState.value.saveError)
+
+        retryViewModel.completeOnboarding()
+        assertTrue(retryViewModel.uiState.value.isCompleted)
+
+        val wallets = walletRepository.observeWalletsWithBalance().first()
+        assertEquals(1, wallets.size)
+        assertEquals(wallets.first().wallet.id, flakyUserData.userPreferences.first().defaultWalletId)
+    }
+
+    private fun createViewModel(
+        walletRepo: WalletRepository = walletRepository,
+        userData: UserDataRepository = userDataRepository,
+    ) = OnboardingViewModel(
+        walletRepository = walletRepo,
+        userDataRepository = userData,
+        clock = fixedClock,
+        defaultDispatcher = testDispatcher,
+    )
+
+    /** Lần gọi `setDefaultWalletId` đầu tiên ném lỗi, các lần sau chạy bình thường. */
+    private class FailOnceUserDataRepository(
+        private val delegate: FakeUserDataRepository,
+    ) : UserDataRepository by delegate {
+        private var hasFailed = false
+
+        override suspend fun setDefaultWalletId(walletId: Long?) {
+            if (!hasFailed) {
+                hasFailed = true
+                error("DataStore write failed")
+            }
+            delegate.setDefaultWalletId(walletId)
+        }
     }
 }

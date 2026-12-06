@@ -42,11 +42,6 @@ import hung.lct.chitieu.core.parser.ParsedClause
 import hung.lct.chitieu.core.parser.ParsedDateTime
 import java.time.LocalDateTime
 
-private const val STEP_WELCOME = 0
-private const val STEP_WALLET = 1
-private const val STEP_SAMPLE = 2
-private const val TOTAL_STEPS = 3
-
 @Composable
 fun OnboardingRoute(
     onCompleted: () -> Unit,
@@ -72,7 +67,7 @@ fun OnboardingRoute(
         uiState = uiState,
         onNextStep = viewModel::onNextStep,
         onPreviousStep = viewModel::onPreviousStep,
-        onSkip = viewModel::skipOnboarding,
+        onSkip = { viewModel.skipOnboarding(defaultWalletName) },
         onWalletNameChange = viewModel::onWalletNameChange,
         onInitialBalanceChange = viewModel::onInitialBalanceChange,
         onSampleInputChange = viewModel::onSampleInputChange,
@@ -101,7 +96,6 @@ fun OnboardingScreen(
                 .imePadding()
                 .padding(horizontal = 24.dp, vertical = 16.dp),
         ) {
-            // 1. Hàng trên: nút "Bỏ qua" căn phải, chạm >= 48.dp
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                 TextButton(
                     onClick = onSkip,
@@ -112,7 +106,6 @@ fun OnboardingScreen(
                 }
             }
 
-            // 2. Phần giữa: nội dung từng bước (cuộn được khi màn nhỏ / font 200%)
             AnimatedContent(
                 targetState = uiState.currentStep,
                 label = "onboarding_step",
@@ -127,9 +120,9 @@ fun OnboardingScreen(
                     verticalArrangement = Arrangement.Center,
                 ) {
                     when (step) {
-                        STEP_WELCOME -> WelcomeStepContent()
+                        OnboardingStep.WELCOME -> WelcomeStepContent()
 
-                        STEP_WALLET -> WalletStepContent(
+                        OnboardingStep.WALLET -> WalletStepContent(
                             walletName = uiState.walletName,
                             initialBalance = uiState.initialBalance,
                             walletNameError = uiState.walletNameError,
@@ -137,7 +130,7 @@ fun OnboardingScreen(
                             onInitialBalanceChange = onInitialBalanceChange,
                         )
 
-                        else -> SampleStepContent(
+                        OnboardingStep.SAMPLE -> SampleStepContent(
                             sampleInput = uiState.sampleInput,
                             previewClauses = uiState.previewClauses,
                             onSampleInputChange = onSampleInputChange,
@@ -146,7 +139,6 @@ fun OnboardingScreen(
                 }
             }
 
-            // 3. Lỗi lưu (nếu có) + 3 chấm chỉ báo bước + hàng nút điều hướng đáy
             if (uiState.saveError) {
                 Text(
                     text = stringResource(R.string.onboarding_save_error),
@@ -158,7 +150,6 @@ fun OnboardingScreen(
 
             StepIndicator(
                 currentStep = uiState.currentStep,
-                totalSteps = TOTAL_STEPS,
                 modifier = Modifier
                     .align(Alignment.CenterHorizontally)
                     .padding(vertical = 16.dp),
@@ -177,25 +168,28 @@ fun OnboardingScreen(
 
 @Composable
 private fun OnboardingBottomActions(
-    currentStep: Int,
+    currentStep: OnboardingStep,
     isSaving: Boolean,
     onPreviousStep: () -> Unit,
     onNextStep: () -> Unit,
     onComplete: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val primaryLabelRes = when {
-        isSaving -> R.string.onboarding_saving
-        currentStep == STEP_WELCOME -> R.string.onboarding_start
-        currentStep == STEP_WALLET -> R.string.onboarding_next
-        else -> R.string.onboarding_finish
+    val primaryLabelRes = if (isSaving) {
+        R.string.onboarding_saving
+    } else {
+        when (currentStep) {
+            OnboardingStep.WELCOME -> R.string.onboarding_start
+            OnboardingStep.WALLET -> R.string.onboarding_next
+            OnboardingStep.SAMPLE -> R.string.onboarding_finish
+        }
     }
 
     Row(
         modifier = modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        if (currentStep > STEP_WELCOME) {
+        if (currentStep != OnboardingStep.WELCOME) {
             OutlinedButton(
                 onClick = onPreviousStep,
                 enabled = !isSaving,
@@ -207,7 +201,7 @@ private fun OnboardingBottomActions(
             }
         }
         Button(
-            onClick = if (currentStep == STEP_SAMPLE) onComplete else onNextStep,
+            onClick = if (currentStep == OnboardingStep.SAMPLE) onComplete else onNextStep,
             enabled = !isSaving,
             modifier = Modifier
                 .weight(1f)
@@ -220,13 +214,13 @@ private fun OnboardingBottomActions(
 
 @Composable
 private fun StepIndicator(
-    currentStep: Int,
-    totalSteps: Int,
+    currentStep: OnboardingStep,
     modifier: Modifier = Modifier,
 ) {
+    val totalSteps = OnboardingStep.entries.size
     val description = stringResource(
         R.string.onboarding_step_indicator_content_description,
-        currentStep + 1,
+        currentStep.ordinal + 1,
         totalSteps,
     )
     Row(
@@ -234,8 +228,8 @@ private fun StepIndicator(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        repeat(totalSteps) { index ->
-            val isSelected = index == currentStep
+        OnboardingStep.entries.forEach { step ->
+            val isSelected = step == currentStep
             Box(
                 modifier = Modifier
                     .size(if (isSelected) 10.dp else 8.dp)
@@ -316,7 +310,7 @@ private fun OnboardingSamplePreviewContent() {
 
     OnboardingScreen(
         uiState = OnboardingUIState(
-            currentStep = STEP_SAMPLE,
+            currentStep = OnboardingStep.SAMPLE,
             sampleInput = sampleText,
             previewClauses = clauses,
         ),

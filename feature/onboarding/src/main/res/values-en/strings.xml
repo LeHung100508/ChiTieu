@@ -28,7 +28,6 @@
     <!-- Step 3: Try sample sentence -->
     <string name="onboarding_sample_title">Try a sample sentence</string>
     <string name="onboarding_sample_subtitle">The app parses amounts and categories as you type.</string>
-    <string name="onboarding_sample_default_text">phở 45k, cafe 29k</string>
     <string name="onboarding_sample_input_label">Sample sentence</string>
     <string name="onboarding_sample_input_placeholder">e.g. phở 45k, cafe 29k</string>
     <string name="onboarding_sample_chip_1">phở 45k</string>
@@ -37,7 +36,6 @@
     <string name="onboarding_sample_preview_title">Draft (%1$d)</string>
     <string name="onboarding_sample_preview_empty">Type an expense with an amount (e.g. \"phở 45k\") to preview a draft.</string>
     <string name="onboarding_sample_preview_note">Preview only — not saved to your transactions.</string>
-    <string name="onboarding_sample_type_expense">Expense</string>
     <string name="onboarding_sample_type_income">Income</string>
     <string name="onboarding_sample_type_transfer">Transfer</string>
 </resources>

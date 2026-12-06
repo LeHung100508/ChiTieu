@@ -28,7 +28,6 @@
     <!-- Bước 3: Thử câu mẫu -->
     <string name="onboarding_sample_title">Thử gõ một câu mẫu</string>
     <string name="onboarding_sample_subtitle">Ứng dụng tự tách số tiền và danh mục ngay khi bạn gõ.</string>
-    <string name="onboarding_sample_default_text">phở 45k, cafe 29k</string>
     <string name="onboarding_sample_input_label">Câu thử nghiệm</string>
     <string name="onboarding_sample_input_placeholder">Ví dụ: phở 45k, cafe 29k</string>
     <string name="onboarding_sample_chip_1">phở 45k</string>
@@ -37,7 +36,6 @@
     <string name="onboarding_sample_preview_title">Nháp (%1$d)</string>
     <string name="onboarding_sample_preview_empty">Gõ một khoản chi kèm số tiền (vd. \"phở 45k\") để xem bản nháp.</string>
     <string name="onboarding_sample_preview_note">Đây chỉ là bản xem trước, chưa lưu vào sổ chi tiêu.</string>
-    <string name="onboarding_sample_type_expense">Chi</string>
     <string name="onboarding_sample_type_income">Thu</string>
     <string name="onboarding_sample_type_transfer">Chuyển</string>
 </resources>
