@@ -48,4 +48,72 @@
     <string name="wallets_color_amber">Vàng hổ phách</string>
     <string name="wallets_color_purple">Tím</string>
     <string name="wallets_color_red">Đỏ</string>
+
+    <!-- Màn hình danh sách Danh mục -->
+    <string name="categories_title">Danh mục</string>
+    <string name="categories_navigate_back_content_description">Quay lại</string>
+    <string name="categories_type_expense">Chi</string>
+    <string name="categories_type_income">Thu</string>
+    <string name="categories_add">+ Thêm danh mục</string>
+    <string name="categories_hidden_badge">Đã ẩn</string>
+    <string name="categories_empty_title">Chưa có danh mục nào</string>
+    <string name="categories_empty_subtitle">Thêm danh mục để phân loại giao dịch thu chi.</string>
+    <string name="categories_action_hide">Ẩn</string>
+    <string name="categories_action_show">Hiện</string>
+    <string name="categories_action_delete">Xóa</string>
+    <string name="categories_action_add_child">+ Mục con</string>
+    <string name="categories_edit_content_description">Chỉnh sửa danh mục %1$s</string>
+    <string name="categories_icon_content_description">Biểu tượng danh mục %1$s</string>
+    <string name="categories_error_delete_in_use">Không thể xóa vì danh mục đang có giao dịch hoặc danh mục con. Bạn có thể ẩn thay thế.</string>
+    <string name="categories_error_action_failed">Không thể cập nhật danh mục. Vui lòng thử lại.</string>
+
+    <!-- Sheet thêm và sửa danh mục -->
+    <string name="categories_editor_create_title">Thêm danh mục</string>
+    <string name="categories_editor_edit_title">Sửa danh mục</string>
+    <string name="categories_editor_name_label">Tên danh mục</string>
+    <string name="categories_editor_name_error">Vui lòng nhập tên danh mục</string>
+    <string name="categories_editor_type_label">Loại</string>
+    <string name="categories_editor_type_locked_note">Không thể đổi loại khi danh mục đã có mục con</string>
+    <string name="categories_editor_parent_label">Danh mục cha</string>
+    <string name="categories_editor_parent_none">Không có (danh mục gốc)</string>
+    <string name="categories_editor_parent_locked_note">Không thể gán cha vì danh mục đã có mục con</string>
+    <string name="categories_editor_icon_label">Biểu tượng</string>
+    <string name="categories_editor_color_label">Màu sắc</string>
+    <string name="categories_editor_icon_option_content_description">Chọn biểu tượng %1$s</string>
+    <string name="categories_editor_color_option_content_description">Chọn màu %1$s</string>
+    <string name="categories_editor_save_error">Không thể lưu danh mục. Vui lòng thử lại.</string>
+    <string name="categories_editor_cancel">Hủy</string>
+    <string name="categories_editor_save">Lưu</string>
+    <string name="categories_editor_saving">Đang lưu…</string>
+
+    <!-- Tùy chọn biểu tượng và màu danh mục -->
+    <string name="categories_icon_restaurant">Ăn uống</string>
+    <string name="categories_icon_shopping_cart">Đi chợ</string>
+    <string name="categories_icon_directions_car">Di chuyển</string>
+    <string name="categories_icon_shopping_bag">Mua sắm</string>
+    <string name="categories_icon_receipt_long">Hóa đơn</string>
+    <string name="categories_icon_home">Nhà cửa</string>
+    <string name="categories_icon_movie">Giải trí</string>
+    <string name="categories_icon_medical_services">Sức khỏe</string>
+    <string name="categories_icon_school">Giáo dục</string>
+    <string name="categories_icon_family_restroom">Gia đình</string>
+    <string name="categories_icon_pets">Thú cưng</string>
+    <string name="categories_icon_face">Cá nhân</string>
+    <string name="categories_icon_more_horiz">Khác</string>
+    <string name="categories_icon_payments">Tiền lương</string>
+    <string name="categories_icon_card_giftcard">Tiền thưởng</string>
+    <string name="categories_icon_redeem">Quà tặng</string>
+    <string name="categories_icon_trending_up">Đầu tư</string>
+    <string name="categories_icon_attach_money">Thu khác</string>
+    <string name="categories_color_orange">Cam</string>
+    <string name="categories_color_teal">Xanh cổ vịt</string>
+    <string name="categories_color_pink">Hồng</string>
+    <string name="categories_color_slate">Xám xanh</string>
+    <string name="categories_color_current">Màu gốc</string>
+    <string name="categories_editor_type_locked_existing_note">Không thể đổi loại của danh mục đã tạo</string>
+    <string name="categories_dismiss_error_content_description">Đóng thông báo</string>
+    <string name="categories_delete_dialog_title">Xóa danh mục?</string>
+    <string name="categories_delete_dialog_message">Bạn có chắc muốn xóa danh mục %1$s? Hành động này không thể hoàn tác.</string>
+    <string name="categories_delete_confirm">Xóa</string>
+    <string name="categories_delete_cancel">Hủy</string>
 </resources>

@@ -48,4 +48,72 @@
     <string name="wallets_color_amber">Amber</string>
     <string name="wallets_color_purple">Purple</string>
     <string name="wallets_color_red">Red</string>
+
+    <!-- Categories list screen -->
+    <string name="categories_title">Categories</string>
+    <string name="categories_navigate_back_content_description">Navigate back</string>
+    <string name="categories_type_expense">Expense</string>
+    <string name="categories_type_income">Income</string>
+    <string name="categories_add">+ Add category</string>
+    <string name="categories_hidden_badge">Hidden</string>
+    <string name="categories_empty_title">No categories yet</string>
+    <string name="categories_empty_subtitle">Add categories to organize your expenses and income.</string>
+    <string name="categories_action_hide">Hide</string>
+    <string name="categories_action_show">Show</string>
+    <string name="categories_action_delete">Delete</string>
+    <string name="categories_action_add_child">+ Subcategory</string>
+    <string name="categories_edit_content_description">Edit category %1$s</string>
+    <string name="categories_icon_content_description">Icon for category %1$s</string>
+    <string name="categories_error_delete_in_use">Cannot delete because this category has transactions or subcategories. You can hide it instead.</string>
+    <string name="categories_error_action_failed">Could not update category. Please try again.</string>
+
+    <!-- Add / edit category sheet -->
+    <string name="categories_editor_create_title">Add category</string>
+    <string name="categories_editor_edit_title">Edit category</string>
+    <string name="categories_editor_name_label">Category name</string>
+    <string name="categories_editor_name_error">Please enter a category name</string>
+    <string name="categories_editor_type_label">Type</string>
+    <string name="categories_editor_type_locked_note">Cannot change type while category has subcategories</string>
+    <string name="categories_editor_parent_label">Parent category</string>
+    <string name="categories_editor_parent_none">None (top-level)</string>
+    <string name="categories_editor_parent_locked_note">Cannot assign a parent while category has subcategories</string>
+    <string name="categories_editor_icon_label">Icon</string>
+    <string name="categories_editor_color_label">Color</string>
+    <string name="categories_editor_icon_option_content_description">Select icon %1$s</string>
+    <string name="categories_editor_color_option_content_description">Select color %1$s</string>
+    <string name="categories_editor_save_error">Could not save category. Please try again.</string>
+    <string name="categories_editor_cancel">Cancel</string>
+    <string name="categories_editor_save">Save</string>
+    <string name="categories_editor_saving">Saving…</string>
+
+    <!-- Category icon & color options -->
+    <string name="categories_icon_restaurant">Dining</string>
+    <string name="categories_icon_shopping_cart">Groceries</string>
+    <string name="categories_icon_directions_car">Transport</string>
+    <string name="categories_icon_shopping_bag">Shopping</string>
+    <string name="categories_icon_receipt_long">Bills</string>
+    <string name="categories_icon_home">Home</string>
+    <string name="categories_icon_movie">Entertainment</string>
+    <string name="categories_icon_medical_services">Health</string>
+    <string name="categories_icon_school">Education</string>
+    <string name="categories_icon_family_restroom">Family</string>
+    <string name="categories_icon_pets">Pets</string>
+    <string name="categories_icon_face">Personal</string>
+    <string name="categories_icon_more_horiz">More</string>
+    <string name="categories_icon_payments">Salary</string>
+    <string name="categories_icon_card_giftcard">Bonus</string>
+    <string name="categories_icon_redeem">Gift</string>
+    <string name="categories_icon_trending_up">Investment</string>
+    <string name="categories_icon_attach_money">Other income</string>
+    <string name="categories_color_orange">Orange</string>
+    <string name="categories_color_teal">Teal</string>
+    <string name="categories_color_pink">Pink</string>
+    <string name="categories_color_slate">Slate</string>
+    <string name="categories_color_current">Original color</string>
+    <string name="categories_editor_type_locked_existing_note">Cannot change the type of an existing category</string>
+    <string name="categories_dismiss_error_content_description">Dismiss error</string>
+    <string name="categories_delete_dialog_title">Delete category?</string>
+    <string name="categories_delete_dialog_message">Are you sure you want to delete %1$s? This action cannot be undone.</string>
+    <string name="categories_delete_confirm">Delete</string>
+    <string name="categories_delete_cancel">Cancel</string>
 </resources>
