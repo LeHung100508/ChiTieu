@@ -11,13 +11,13 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -178,40 +178,94 @@ class WalletsViewModelTest {
     }
 
     @Test
-    fun `archiving default wallet reassigns default and unarchiving restores default when null`() = runTest {
-        val w1Id = walletRepository.upsertWallet(
-            Wallet(name = "w1", icon = DEFAULT_WALLET_ICON, color = DEFAULT_WALLET_COLOR),
-        )
-        val w2Id = walletRepository.upsertWallet(
-            Wallet(name = "w2", icon = DEFAULT_WALLET_ICON, color = DEFAULT_WALLET_COLOR),
-        )
+    fun `archiving default wallet moves default to another active wallet`() = runTest {
+        val w1Id = addWallet("w1")
+        val w2Id = addWallet("w2")
         userDataRepository.setDefaultWalletId(w1Id)
 
         viewModel.uiState.test {
-            val state = expectMostRecentItem()
-            val readyState = state as? WalletsUiState.Ready ?: awaitItem() as WalletsUiState.Ready
-            assertEquals(w1Id, readyState.defaultWalletId)
-
             viewModel.onAction(WalletsAction.SetWalletArchived(w1Id, true))
-            var stateAfterArchivingW1 = awaitItem() as WalletsUiState.Ready
-            while (stateAfterArchivingW1.defaultWalletId != w2Id) {
-                stateAfterArchivingW1 = awaitItem() as WalletsUiState.Ready
-            }
-            assertEquals(w2Id, stateAfterArchivingW1.defaultWalletId)
+            advanceUntilIdle()
 
-            viewModel.onAction(WalletsAction.SetWalletArchived(w2Id, true))
-            var stateAfterArchivingW2 = awaitItem() as WalletsUiState.Ready
-            while (stateAfterArchivingW2.defaultWalletId != null) {
-                stateAfterArchivingW2 = awaitItem() as WalletsUiState.Ready
-            }
-            assertNull(stateAfterArchivingW2.defaultWalletId)
+            val state = currentReadyState()
+            assertEquals(listOf(w2Id), state.activeWallets.map { it.wallet.id })
+            assertEquals(listOf(w1Id), state.archivedWallets.map { it.wallet.id })
+            assertEquals(w2Id, state.defaultWalletId)
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
 
-            viewModel.onAction(WalletsAction.SetWalletArchived(w1Id, false))
-            var stateAfterUnarchivingW1 = awaitItem() as WalletsUiState.Ready
-            while (stateAfterUnarchivingW1.defaultWalletId != w1Id) {
-                stateAfterUnarchivingW1 = awaitItem() as WalletsUiState.Ready
-            }
-            assertEquals(w1Id, stateAfterUnarchivingW1.defaultWalletId)
+    @Test
+    fun `last active wallet cannot be archived`() = runTest {
+        val w1Id = addWallet("w1")
+        addWallet("w2", archived = true)
+        userDataRepository.setDefaultWalletId(w1Id)
+
+        viewModel.uiState.test {
+            viewModel.onAction(WalletsAction.SetWalletArchived(w1Id, true))
+            advanceUntilIdle()
+
+            val state = currentReadyState()
+            assertEquals(listOf(w1Id), state.activeWallets.map { it.wallet.id })
+            assertEquals(w1Id, state.defaultWalletId)
+            assertFalse(state.actionError)
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
+
+    @Test
+    fun `unarchiving restores default when none is set`() = runTest {
+        addWallet("w1")
+        val w2Id = addWallet("w2", archived = true)
+
+        viewModel.uiState.test {
+            viewModel.onAction(WalletsAction.SetWalletArchived(w2Id, false))
+            advanceUntilIdle()
+
+            val state = currentReadyState()
+            assertTrue(state.archivedWallets.isEmpty())
+            assertEquals(w2Id, state.defaultWalletId)
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
+
+    @Test
+    fun `alias already used by another wallet is rejected on add and on save`() = runTest {
+        addWallet("VCB", aliases = listOf("thẻ"))
+
+        viewModel.uiState.test {
+            advanceUntilIdle()
+            viewModel.onAction(WalletsAction.OpenCreate)
+            viewModel.onAction(WalletsAction.UpdateName("Techcombank"))
+
+            viewModel.onAction(WalletsAction.UpdateAliasDraft("Thẻ"))
+            viewModel.onAction(WalletsAction.AddAlias)
+            var editor = currentReadyState().editorState!!
+            assertTrue(editor.aliasError)
+            assertEquals("Thẻ", editor.aliasDraft)
+            assertTrue(editor.aliases.isEmpty())
+
+            // Trùng tên của ví khác cũng bị từ chối.
+            viewModel.onAction(WalletsAction.UpdateAliasDraft("vcb"))
+            assertFalse(currentReadyState().editorState!!.aliasError)
+            viewModel.onAction(WalletsAction.AddAlias)
+            assertTrue(currentReadyState().editorState!!.aliasError)
+
+            viewModel.onAction(WalletsAction.UpdateAliasDraft("tcb"))
+            viewModel.onAction(WalletsAction.AddAlias)
+            assertEquals(listOf("tcb"), currentReadyState().editorState!!.aliases)
+
+            // Bí danh đang gõ dở được gộp khi lưu, nên cũng phải bị kiểm tra.
+            viewModel.onAction(WalletsAction.UpdateAliasDraft(" THẺ "))
+            viewModel.onAction(WalletsAction.SaveWallet)
+            advanceUntilIdle()
+
+            val state = currentReadyState()
+            editor = state.editorState!!
+            assertTrue(editor.aliasError)
+            assertFalse(editor.isSaving)
+            assertEquals(1, state.activeWallets.size)
+            cancelAndIgnoreRemainingEvents()
         }
     }
 
@@ -250,4 +304,20 @@ class WalletsViewModelTest {
             assertFalse(editorState.isSaving)
         }
     }
+
+    private suspend fun addWallet(
+        name: String,
+        archived: Boolean = false,
+        aliases: List<String> = emptyList(),
+    ): Long = walletRepository.upsertWallet(
+        Wallet(
+            name = name,
+            icon = DEFAULT_WALLET_ICON,
+            color = DEFAULT_WALLET_COLOR,
+            isArchived = archived,
+            aliases = aliases,
+        ),
+    )
+
+    private fun currentReadyState(): WalletsUiState.Ready = viewModel.uiState.value as WalletsUiState.Ready
 }

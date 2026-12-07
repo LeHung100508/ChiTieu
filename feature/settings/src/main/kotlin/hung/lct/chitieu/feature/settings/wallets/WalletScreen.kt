@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
@@ -28,7 +27,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SuggestionChip
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
@@ -58,8 +57,10 @@ private const val ARCHIVED_ALPHA = 0.65f
 private const val PREVIEW_CASH_ID = 1L
 private const val PREVIEW_VCB_ID = 2L
 private const val PREVIEW_OLD_ID = 3L
+private const val PREVIEW_MOMO_ID = 4L
 private const val PREVIEW_CASH_BALANCE = 820_000L
 private const val PREVIEW_VCB_BALANCE = 12_400_000L
+private const val PREVIEW_MOMO_BALANCE = -350_000L
 
 @Composable
 fun WalletsRoute(
@@ -150,10 +151,13 @@ fun WalletsScreen(
                                 .weight(1f)
                                 .fillMaxWidth(),
                         ) {
+                            // Luôn giữ ít nhất một ví hoạt động để nhập nhanh có ví mặc định.
+                            val canArchiveActive = uiState.activeWallets.size > 1
                             items(items = uiState.activeWallets, key = { it.wallet.id }) { item ->
                                 WalletRowCard(
                                     item = item,
                                     isDefault = item.wallet.id == uiState.defaultWalletId,
+                                    canToggleArchive = canArchiveActive,
                                     onAction = onAction,
                                 )
                             }
@@ -172,6 +176,7 @@ fun WalletsScreen(
                                     WalletRowCard(
                                         item = item,
                                         isDefault = item.wallet.id == uiState.defaultWalletId,
+                                        canToggleArchive = true,
                                         onAction = onAction,
                                     )
                                 }
@@ -192,6 +197,7 @@ fun WalletsScreen(
 private fun WalletRowCard(
     item: WalletWithBalance,
     isDefault: Boolean,
+    canToggleArchive: Boolean,
     onAction: (WalletsAction) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -234,16 +240,7 @@ private fun WalletRowCard(
                         )
                         if (isDefault) {
                             Spacer(modifier = Modifier.width(8.dp))
-                            SuggestionChip(
-                                onClick = {},
-                                label = { Text(stringResource(R.string.wallets_default_badge)) },
-                                enabled = false,
-                                border = null,
-                                colors = androidx.compose.material3.SuggestionChipDefaults.suggestionChipColors(
-                                    disabledContainerColor = MaterialTheme.colorScheme.primaryContainer,
-                                    disabledLabelColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                                ),
-                            )
+                            DefaultWalletBadge()
                         }
                     }
                     if (wallet.aliases.isNotEmpty()) {
@@ -257,10 +254,13 @@ private fun WalletRowCard(
                     }
                 }
 
+                val isNegative = item.balance.amount < 0L
                 AmountText(
                     amount = item.balance.amount,
-                    type = if (item.balance.amount >= 0L) AmountType.INCOME else AmountType.EXPENSE,
+                    type = if (isNegative) AmountType.EXPENSE else AmountType.INCOME,
                     style = MaterialTheme.typography.titleMedium,
+                    // formatVnd lấy trị tuyệt đối, nên số dư âm phải bật dấu trừ.
+                    includePrefix = isNegative,
                 )
 
                 IconButton(onClick = { onAction(WalletsAction.OpenEdit(wallet)) }) {
@@ -282,28 +282,54 @@ private fun WalletRowCard(
                         Text(stringResource(R.string.wallets_action_set_default))
                     }
                 }
-                TextButton(
-                    onClick = {
-                        onAction(
-                            WalletsAction.SetWalletArchived(
-                                wallet.id,
-                                !wallet.isArchived,
+                if (canToggleArchive) {
+                    TextButton(
+                        onClick = {
+                            onAction(
+                                WalletsAction.SetWalletArchived(
+                                    wallet.id,
+                                    !wallet.isArchived,
+                                ),
+                            )
+                        },
+                    ) {
+                        Text(
+                            stringResource(
+                                if (wallet.isArchived) {
+                                    R.string.wallets_action_unarchive
+                                } else {
+                                    R.string.wallets_action_archive
+                                },
                             ),
                         )
-                    },
-                ) {
-                    Text(
-                        stringResource(
-                            if (wallet.isArchived) {
-                                R.string.wallets_action_unarchive
-                            } else {
-                                R.string.wallets_action_archive
-                            },
-                        ),
-                    )
+                    }
                 }
             }
+            if (!canToggleArchive) {
+                Text(
+                    text = stringResource(R.string.wallets_archive_last_hint),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
         }
+    }
+}
+
+/** Huy hiệu chỉ để hiển thị: không bấm được, nên TalkBack không đọc như một nút bị tắt. */
+@Composable
+private fun DefaultWalletBadge(modifier: Modifier = Modifier) {
+    Surface(
+        shape = MaterialTheme.shapes.small,
+        color = MaterialTheme.colorScheme.primaryContainer,
+        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+        modifier = modifier,
+    ) {
+        Text(
+            text = stringResource(R.string.wallets_default_badge),
+            style = MaterialTheme.typography.labelMedium,
+            modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
+        )
     }
 }
 
@@ -361,6 +387,16 @@ private fun WalletsPreviewContent() {
         ),
         balance = Money(PREVIEW_VCB_BALANCE),
     )
+    val momo = WalletWithBalance(
+        wallet = Wallet(
+            id = PREVIEW_MOMO_ID,
+            name = "MoMo",
+            icon = "card",
+            color = walletColorOptions[3].colorLong,
+            aliases = listOf("momo"),
+        ),
+        balance = Money(PREVIEW_MOMO_BALANCE),
+    )
     val old = WalletWithBalance(
         wallet = Wallet(
             id = PREVIEW_OLD_ID,
@@ -373,7 +409,7 @@ private fun WalletsPreviewContent() {
     )
     WalletsScreen(
         uiState = WalletsUiState.Ready(
-            activeWallets = listOf(cash, vcb),
+            activeWallets = listOf(cash, vcb, momo),
             archivedWallets = listOf(old),
             defaultWalletId = PREVIEW_CASH_ID,
         ),

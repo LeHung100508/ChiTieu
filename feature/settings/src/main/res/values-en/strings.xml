@@ -11,6 +11,7 @@
     <string name="wallets_action_set_default">Set as default</string>
     <string name="wallets_action_archive">Archive</string>
     <string name="wallets_action_unarchive">Unarchive</string>
+    <string name="wallets_archive_last_hint">Keep at least one active wallet.</string>
     <string name="wallets_edit_content_description">Edit wallet %1$s</string>
     <string name="wallets_icon_content_description">Icon for wallet %1$s</string>
     <string name="wallets_action_error">Could not update wallet. Please try again.</string>
@@ -19,7 +20,6 @@
     <string name="wallets_editor_create_title">New wallet</string>
     <string name="wallets_editor_edit_title">Edit wallet</string>
     <string name="wallets_editor_name_label">Wallet name</string>
-    <string name="wallets_editor_name_placeholder">e.g. Cash, Bank</string>
     <string name="wallets_editor_name_error">Please enter a wallet name</string>
     <string name="wallets_editor_initial_balance_label">Initial balance (₫)</string>
     <string name="wallets_editor_initial_balance_placeholder">0</string>
@@ -31,6 +31,7 @@
     <string name="wallets_editor_alias_placeholder">e.g. bank, card</string>
     <string name="wallets_editor_alias_add">Add</string>
     <string name="wallets_editor_alias_remove_content_description">Remove alias %1$s</string>
+    <string name="wallets_editor_alias_taken_error">This alias or name already belongs to another wallet</string>
     <string name="wallets_editor_save_error">Could not save wallet. Please try again.</string>
     <string name="wallets_editor_cancel">Cancel</string>
     <string name="wallets_editor_save">Save</string>

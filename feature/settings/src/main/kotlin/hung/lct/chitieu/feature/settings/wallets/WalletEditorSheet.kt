@@ -104,6 +104,7 @@ internal fun WalletEditorSheet(
             WalletAliasesSection(
                 aliases = editorState.aliases,
                 aliasDraft = editorState.aliasDraft,
+                aliasError = editorState.aliasError,
                 onAction = onAction,
             )
 
@@ -233,6 +234,7 @@ private fun WalletAppearanceSection(
 private fun WalletAliasesSection(
     aliases: List<String>,
     aliasDraft: String,
+    aliasError: Boolean,
     onAction: (WalletsAction) -> Unit,
 ) {
     Text(
@@ -248,6 +250,12 @@ private fun WalletAliasesSection(
             value = aliasDraft,
             onValueChange = { onAction(WalletsAction.UpdateAliasDraft(it)) },
             placeholder = { Text(stringResource(R.string.wallets_editor_alias_placeholder)) },
+            isError = aliasError,
+            supportingText = if (aliasError) {
+                { Text(stringResource(R.string.wallets_editor_alias_taken_error)) }
+            } else {
+                null
+            },
             singleLine = true,
             modifier = Modifier.weight(1f),
         )

@@ -11,6 +11,7 @@
     <string name="wallets_action_set_default">Đặt làm ví mặc định</string>
     <string name="wallets_action_archive">Lưu trữ</string>
     <string name="wallets_action_unarchive">Khôi phục</string>
+    <string name="wallets_archive_last_hint">Cần giữ ít nhất một ví đang dùng.</string>
     <string name="wallets_edit_content_description">Chỉnh sửa ví %1$s</string>
     <string name="wallets_icon_content_description">Biểu tượng ví %1$s</string>
     <string name="wallets_action_error">Không thể cập nhật ví. Vui lòng thử lại.</string>
@@ -19,7 +20,6 @@
     <string name="wallets_editor_create_title">Thêm ví mới</string>
     <string name="wallets_editor_edit_title">Sửa ví</string>
     <string name="wallets_editor_name_label">Tên ví</string>
-    <string name="wallets_editor_name_placeholder">Ví dụ: Tiền mặt, VCB</string>
     <string name="wallets_editor_name_error">Vui lòng nhập tên ví</string>
     <string name="wallets_editor_initial_balance_label">Số dư ban đầu (₫)</string>
     <string name="wallets_editor_initial_balance_placeholder">0</string>
@@ -31,6 +31,7 @@
     <string name="wallets_editor_alias_placeholder">Ví dụ: vcb, thẻ</string>
     <string name="wallets_editor_alias_add">Thêm</string>
     <string name="wallets_editor_alias_remove_content_description">Xóa bí danh %1$s</string>
+    <string name="wallets_editor_alias_taken_error">Bí danh hoặc tên này đã thuộc về ví khác</string>
     <string name="wallets_editor_save_error">Không thể lưu ví. Vui lòng thử lại.</string>
     <string name="wallets_editor_cancel">Hủy</string>
     <string name="wallets_editor_save">Lưu</string>

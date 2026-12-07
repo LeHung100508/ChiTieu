@@ -27,6 +27,8 @@ data class WalletEditorState(
     val color: Long = DEFAULT_WALLET_COLOR,
     val aliases: List<String> = emptyList(),
     val aliasDraft: String = "",
+    /** Bí danh trùng tên hoặc bí danh của ví khác: parser ở S2-08 sẽ không biết chọn ví nào. */
+    val aliasError: Boolean = false,
     val nameError: Boolean = false,
     val isSaving: Boolean = false,
     val saveError: Boolean = false,

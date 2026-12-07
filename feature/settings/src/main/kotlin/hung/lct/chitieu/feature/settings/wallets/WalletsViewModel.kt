@@ -15,8 +15,8 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import java.util.concurrent.CancellationException
 import javax.inject.Inject
+import kotlin.coroutines.cancellation.CancellationException
 
 private const val STOP_TIMEOUT_MS = 5_000L
 private const val MAX_BALANCE_DIGITS = 15
@@ -75,7 +75,9 @@ class WalletsViewModel @Inject constructor(
 
             is WalletsAction.SelectColor -> updateEditor { it.copy(color = action.color) }
 
-            is WalletsAction.UpdateAliasDraft -> updateEditor { it.copy(aliasDraft = action.text) }
+            is WalletsAction.UpdateAliasDraft -> updateEditor {
+                it.copy(aliasDraft = action.text, aliasError = false)
+            }
 
             WalletsAction.AddAlias -> addDraftAlias()
 
@@ -124,24 +126,26 @@ class WalletsViewModel @Inject constructor(
     }
 
     private fun addDraftAlias() {
+        // Kiểm tra nhanh trên danh sách đang hiển thị; lúc lưu sẽ kiểm tra lại với repository.
+        val wallets = (uiState.value as? WalletsUiState.Ready)
+            ?.let { it.activeWallets + it.archivedWallets }
+            .orEmpty()
+            .map { it.wallet }
         updateEditor { state ->
             val draft = state.aliasDraft.trim()
-            if (draft.isBlank()) {
-                return@updateEditor state.copy(aliasDraft = "")
+            val isOwnDuplicate = state.aliases.any { it.equals(draft, ignoreCase = true) }
+            val isTakenByOther = draft.normalizedAlias() in takenAliases(wallets, state.editingWalletId)
+            when {
+                draft.isBlank() || isOwnDuplicate -> state.copy(aliasDraft = "")
+                isTakenByOther -> state.copy(aliasError = true)
+                else -> state.copy(aliases = state.aliases + draft, aliasDraft = "")
             }
-            if (state.aliases.any { it.equals(draft, ignoreCase = true) }) {
-                return@updateEditor state.copy(aliasDraft = "")
-            }
-            state.copy(
-                aliases = state.aliases + draft,
-                aliasDraft = "",
-            )
         }
     }
 
     private fun saveWallet() {
-        val currentState = localState.value.editorState?.takeIf { !it.isSaving } ?: return
-        val name = currentState.name.trim()
+        val editor = localState.value.editorState?.takeIf { !it.isSaving } ?: return
+        val name = editor.name.trim()
         if (name.isBlank()) {
             updateEditor { it.copy(nameError = true) }
             return
@@ -151,31 +155,25 @@ class WalletsViewModel @Inject constructor(
 
         viewModelScope.launch {
             try {
-                val draft = currentState.aliasDraft.trim()
-                val aliases = if (draft.isNotBlank() && currentState.aliases.none {
-                        it.equals(
-                            draft,
-                            ignoreCase = true,
-                        )
-                    }
-                ) {
-                    currentState.aliases + draft
-                } else {
-                    currentState.aliases
+                val aliases = mergeDraftAlias(editor.aliases, editor.aliasDraft)
+                val allWallets = walletRepository.observeWalletsWithBalance(includeArchived = true)
+                    .first()
+                    .map { it.wallet }
+                val taken = takenAliases(allWallets, editor.editingWalletId)
+                if (aliases.any { it.normalizedAlias() in taken }) {
+                    updateEditor { it.copy(isSaving = false, aliasError = true) }
+                    return@launch
                 }
 
-                val balance = currentState.initialBalanceInput.toLongOrNull() ?: 0L
-
                 val wallet = Wallet(
-                    id = currentState.editingWalletId ?: 0L,
+                    id = editor.editingWalletId ?: 0L,
                     name = name,
-                    initialBalance = Money(balance),
-                    icon = currentState.icon,
-                    color = currentState.color,
-                    isArchived = currentState.isArchived,
+                    initialBalance = Money(editor.initialBalanceInput.toLongOrNull() ?: 0L),
+                    icon = editor.icon,
+                    color = editor.color,
+                    isArchived = editor.isArchived,
                     aliases = aliases,
                 )
-
                 val savedId = walletRepository.upsertWallet(wallet)
 
                 val defaultWalletId = userDataRepository.userPreferences.first().defaultWalletId
@@ -204,18 +202,33 @@ class WalletsViewModel @Inject constructor(
 
     private fun setWalletArchived(walletId: Long, archived: Boolean) {
         launchAction {
-            walletRepository.setWalletArchived(walletId, archived)
-            val defaultWalletId = userDataRepository.userPreferences.first().defaultWalletId
+            if (archived) archiveWallet(walletId) else unarchiveWallet(walletId)
+        }
+    }
 
-            if (archived && defaultWalletId == walletId) {
-                val activeWallets =
-                    walletRepository.observeWalletsWithBalance(includeArchived = false).first()
-                val nextDefault =
-                    activeWallets.firstOrNull { it.wallet.id != walletId }?.wallet?.id
-                userDataRepository.setDefaultWalletId(nextDefault)
-            } else if (!archived && defaultWalletId == null) {
-                userDataRepository.setDefaultWalletId(walletId)
-            }
+    /**
+     * Luôn giữ ít nhất một ví hoạt động: nhập nhanh ở S2 cần ví mặc định,
+     * và `Transaction.walletId` không được null.
+     */
+    private suspend fun archiveWallet(walletId: Long) {
+        val otherActiveIds = walletRepository.observeWalletsWithBalance(includeArchived = false)
+            .first()
+            .map { it.wallet.id }
+            .filter { it != walletId }
+        if (otherActiveIds.isEmpty()) return
+
+        walletRepository.setWalletArchived(walletId, archived = true)
+        val defaultWalletId = userDataRepository.userPreferences.first().defaultWalletId
+        if (defaultWalletId == null || defaultWalletId == walletId) {
+            userDataRepository.setDefaultWalletId(otherActiveIds.first())
+        }
+    }
+
+    private suspend fun unarchiveWallet(walletId: Long) {
+        walletRepository.setWalletArchived(walletId, archived = false)
+        // defaultWalletId vẫn có thể null, ví dụ khi đọc DataStore lỗi.
+        if (userDataRepository.userPreferences.first().defaultWalletId == null) {
+            userDataRepository.setDefaultWalletId(walletId)
         }
     }
 
@@ -231,4 +244,19 @@ class WalletsViewModel @Inject constructor(
             }
         }
     }
+}
+
+private fun String.normalizedAlias(): String = trim().lowercase()
+
+/** Tên và bí danh của các ví khác ví đang sửa, đã chuẩn hóa để so sánh. */
+private fun takenAliases(wallets: List<Wallet>, editingWalletId: Long?): Set<String> = wallets
+    .filter { it.id != editingWalletId }
+    .flatMap { it.aliases + it.name }
+    .map { it.normalizedAlias() }
+    .toSet()
+
+private fun mergeDraftAlias(aliases: List<String>, aliasDraft: String): List<String> {
+    val draft = aliasDraft.trim()
+    val isNew = draft.isNotBlank() && aliases.none { it.equals(draft, ignoreCase = true) }
+    return if (isNew) aliases + draft else aliases
 }
