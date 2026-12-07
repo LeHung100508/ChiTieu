@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Màn hình danh sách Ví -->
+    <string name="wallets_title">Ví</string>
+    <string name="wallets_navigate_back_content_description">Quay lại</string>
+    <string name="wallets_add">+ Thêm ví</string>
+    <string name="wallets_default_badge">Mặc định</string>
+    <string name="wallets_archived_section_title">Đã lưu trữ</string>
+    <string name="wallets_empty_title">Chưa có ví nào</string>
+    <string name="wallets_empty_subtitle">Thêm ví đầu tiên để theo dõi thu chi và số dư.</string>
+    <string name="wallets_action_set_default">Đặt làm ví mặc định</string>
+    <string name="wallets_action_archive">Lưu trữ</string>
+    <string name="wallets_action_unarchive">Khôi phục</string>
+    <string name="wallets_archive_last_hint">Cần giữ ít nhất một ví đang dùng.</string>
+    <string name="wallets_edit_content_description">Chỉnh sửa ví %1$s</string>
+    <string name="wallets_icon_content_description">Biểu tượng ví %1$s</string>
+    <string name="wallets_action_error">Không thể cập nhật ví. Vui lòng thử lại.</string>
+
+    <!-- Sheet thêm và sửa ví -->
+    <string name="wallets_editor_create_title">Thêm ví mới</string>
+    <string name="wallets_editor_edit_title">Sửa ví</string>
+    <string name="wallets_editor_name_label">Tên ví</string>
+    <string name="wallets_editor_name_error">Vui lòng nhập tên ví</string>
+    <string name="wallets_editor_initial_balance_label">Số dư ban đầu (₫)</string>
+    <string name="wallets_editor_initial_balance_placeholder">0</string>
+    <string name="wallets_editor_icon_label">Biểu tượng</string>
+    <string name="wallets_editor_color_label">Màu sắc</string>
+    <string name="wallets_editor_icon_option_content_description">Chọn biểu tượng %1$s</string>
+    <string name="wallets_editor_color_option_content_description">Chọn màu %1$s</string>
+    <string name="wallets_editor_aliases_label">Bí danh (dùng khi nhập câu)</string>
+    <string name="wallets_editor_alias_placeholder">Ví dụ: vcb, thẻ</string>
+    <string name="wallets_editor_alias_add">Thêm</string>
+    <string name="wallets_editor_alias_remove_content_description">Xóa bí danh %1$s</string>
+    <string name="wallets_editor_alias_taken_error">Bí danh hoặc tên này đã thuộc về ví khác</string>
+    <string name="wallets_editor_save_error">Không thể lưu ví. Vui lòng thử lại.</string>
+    <string name="wallets_editor_cancel">Hủy</string>
+    <string name="wallets_editor_save">Lưu</string>
+    <string name="wallets_editor_saving">Đang lưu…</string>
+
+    <!-- Tùy chọn biểu tượng và màu -->
+    <string name="wallets_icon_wallet">Ví</string>
+    <string name="wallets_icon_bank">Ngân hàng</string>
+    <string name="wallets_icon_card">Thẻ</string>
+    <string name="wallets_icon_shopping">Chi tiêu</string>
+    <string name="wallets_icon_savings">Tiết kiệm</string>
+    <string name="wallets_color_green">Xanh ngọc</string>
+    <string name="wallets_color_blue">Xanh dương</string>
+    <string name="wallets_color_amber">Vàng hổ phách</string>
+    <string name="wallets_color_purple">Tím</string>
+    <string name="wallets_color_red">Đỏ</string>
+</resources>

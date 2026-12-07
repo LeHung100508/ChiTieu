@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Wallets list screen -->
+    <string name="wallets_title">Wallets</string>
+    <string name="wallets_navigate_back_content_description">Navigate back</string>
+    <string name="wallets_add">+ Add wallet</string>
+    <string name="wallets_default_badge">Default</string>
+    <string name="wallets_archived_section_title">Archived</string>
+    <string name="wallets_empty_title">No wallets yet</string>
+    <string name="wallets_empty_subtitle">Add your first wallet to track expenses and balances.</string>
+    <string name="wallets_action_set_default">Set as default</string>
+    <string name="wallets_action_archive">Archive</string>
+    <string name="wallets_action_unarchive">Unarchive</string>
+    <string name="wallets_archive_last_hint">Keep at least one active wallet.</string>
+    <string name="wallets_edit_content_description">Edit wallet %1$s</string>
+    <string name="wallets_icon_content_description">Icon for wallet %1$s</string>
+    <string name="wallets_action_error">Could not update wallet. Please try again.</string>
+
+    <!-- Add / edit wallet sheet -->
+    <string name="wallets_editor_create_title">New wallet</string>
+    <string name="wallets_editor_edit_title">Edit wallet</string>
+    <string name="wallets_editor_name_label">Wallet name</string>
+    <string name="wallets_editor_name_error">Please enter a wallet name</string>
+    <string name="wallets_editor_initial_balance_label">Initial balance (₫)</string>
+    <string name="wallets_editor_initial_balance_placeholder">0</string>
+    <string name="wallets_editor_icon_label">Icon</string>
+    <string name="wallets_editor_color_label">Color</string>
+    <string name="wallets_editor_icon_option_content_description">Select icon %1$s</string>
+    <string name="wallets_editor_color_option_content_description">Select color %1$s</string>
+    <string name="wallets_editor_aliases_label">Aliases (for quick entry)</string>
+    <string name="wallets_editor_alias_placeholder">e.g. bank, card</string>
+    <string name="wallets_editor_alias_add">Add</string>
+    <string name="wallets_editor_alias_remove_content_description">Remove alias %1$s</string>
+    <string name="wallets_editor_alias_taken_error">This alias or name already belongs to another wallet</string>
+    <string name="wallets_editor_save_error">Could not save wallet. Please try again.</string>
+    <string name="wallets_editor_cancel">Cancel</string>
+    <string name="wallets_editor_save">Save</string>
+    <string name="wallets_editor_saving">Saving…</string>
+
+    <!-- Icon & color options -->
+    <string name="wallets_icon_wallet">Wallet</string>
+    <string name="wallets_icon_bank">Bank</string>
+    <string name="wallets_icon_card">Card</string>
+    <string name="wallets_icon_shopping">Spending</string>
+    <string name="wallets_icon_savings">Savings</string>
+    <string name="wallets_color_green">Jade</string>
+    <string name="wallets_color_blue">Blue</string>
+    <string name="wallets_color_amber">Amber</string>
+    <string name="wallets_color_purple">Purple</string>
+    <string name="wallets_color_red">Red</string>
+</resources>
