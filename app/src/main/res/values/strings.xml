@@ -1,3 +1,5 @@
 <resources>
-    <string name="app_name">ChiTieu</string>
+    <string name="app_name" translatable="false">ChiTieu</string>
+    <!-- Trang chủ tạm ở cuối S1, xóa ở S2-01 -->
+    <string name="temp_home_open_settings">Mở Cài đặt</string>
 </resources>

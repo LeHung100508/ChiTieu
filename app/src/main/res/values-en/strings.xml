@@ -1,0 +1,4 @@
+<resources>
+    <!-- Temporary home at the end of S1, removed in S2-01 -->
+    <string name="temp_home_open_settings">Open Settings</string>
+</resources>
