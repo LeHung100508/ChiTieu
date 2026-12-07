@@ -3,6 +3,7 @@ package hung.lct.chitieu.feature.settings.wallets
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import hung.lct.chitieu.core.data.repository.DefaultWalletManager
 import hung.lct.chitieu.core.data.repository.UserDataRepository
 import hung.lct.chitieu.core.data.repository.WalletRepository
 import hung.lct.chitieu.core.model.Money
@@ -25,6 +26,7 @@ private const val MAX_BALANCE_DIGITS = 15
 class WalletsViewModel @Inject constructor(
     private val walletRepository: WalletRepository,
     private val userDataRepository: UserDataRepository,
+    private val defaultWalletManager: DefaultWalletManager,
 ) : ViewModel() {
 
     private data class LocalUiState(
@@ -175,11 +177,7 @@ class WalletsViewModel @Inject constructor(
                     aliases = aliases,
                 )
                 val savedId = walletRepository.upsertWallet(wallet)
-
-                val defaultWalletId = userDataRepository.userPreferences.first().defaultWalletId
-                if (defaultWalletId == null && !wallet.isArchived) {
-                    userDataRepository.setDefaultWalletId(savedId)
-                }
+                defaultWalletManager.ensureDefaultWallet(preferredWalletId = savedId)
 
                 localState.update { it.copy(editorState = null) }
             } catch (e: CancellationException) {
@@ -192,43 +190,17 @@ class WalletsViewModel @Inject constructor(
 
     private fun setDefaultWallet(walletId: Long) {
         launchAction {
-            val wallets =
-                walletRepository.observeWalletsWithBalance(includeArchived = false).first()
-            if (wallets.any { it.wallet.id == walletId }) {
-                userDataRepository.setDefaultWalletId(walletId)
-            }
+            defaultWalletManager.setDefaultWallet(walletId)
         }
     }
 
     private fun setWalletArchived(walletId: Long, archived: Boolean) {
         launchAction {
-            if (archived) archiveWallet(walletId) else unarchiveWallet(walletId)
-        }
-    }
-
-    /**
-     * Luôn giữ ít nhất một ví hoạt động: nhập nhanh ở S2 cần ví mặc định,
-     * và `Transaction.walletId` không được null.
-     */
-    private suspend fun archiveWallet(walletId: Long) {
-        val otherActiveIds = walletRepository.observeWalletsWithBalance(includeArchived = false)
-            .first()
-            .map { it.wallet.id }
-            .filter { it != walletId }
-        if (otherActiveIds.isEmpty()) return
-
-        walletRepository.setWalletArchived(walletId, archived = true)
-        val defaultWalletId = userDataRepository.userPreferences.first().defaultWalletId
-        if (defaultWalletId == null || defaultWalletId == walletId) {
-            userDataRepository.setDefaultWalletId(otherActiveIds.first())
-        }
-    }
-
-    private suspend fun unarchiveWallet(walletId: Long) {
-        walletRepository.setWalletArchived(walletId, archived = false)
-        // defaultWalletId vẫn có thể null, ví dụ khi đọc DataStore lỗi.
-        if (userDataRepository.userPreferences.first().defaultWalletId == null) {
-            userDataRepository.setDefaultWalletId(walletId)
+            if (archived) {
+                defaultWalletManager.archiveWallet(walletId)
+            } else {
+                defaultWalletManager.unarchiveWallet(walletId)
+            }
         }
     }
 

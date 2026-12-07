@@ -15,6 +15,7 @@ dependencies {
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.hilt.lifecycle.viewmodel.compose)
     implementation(libs.androidx.compose.ui)
+    implementation(libs.androidx.appcompat)
     testImplementation(project(":core:testing"))
     testImplementation(libs.app.cash.turbine)
 }

@@ -116,4 +116,40 @@
     <string name="categories_delete_dialog_message">Bạn có chắc muốn xóa danh mục %1$s? Hành động này không thể hoàn tác.</string>
     <string name="categories_delete_confirm">Xóa</string>
     <string name="categories_delete_cancel">Hủy</string>
+
+    <!-- Màn hình Cài đặt -->
+    <string name="settings_title">Cài đặt</string>
+    <string name="settings_navigate_back_content_description">Quay lại</string>
+    <string name="settings_section_general">Chung</string>
+    <string name="settings_section_manage">Quản lý</string>
+    <string name="settings_language_title">Ngôn ngữ</string>
+    <string name="settings_language_dialog_title">Chọn ngôn ngữ</string>
+    <string name="settings_language_system">Theo hệ thống</string>
+    <string name="settings_language_vi">Tiếng Việt</string>
+    <string name="settings_language_en">English</string>
+    <string name="settings_theme_title">Giao diện</string>
+    <string name="settings_theme_dialog_title">Chọn chế độ giao diện</string>
+    <string name="settings_theme_system">Theo hệ thống</string>
+    <string name="settings_theme_light">Sáng</string>
+    <string name="settings_theme_dark">Tối</string>
+    <string name="settings_dynamic_color_title">Màu động (Dynamic Color)</string>
+    <string name="settings_dynamic_color_subtitle">Lấy màu nhấn theo hình nền thiết bị</string>
+    <string name="settings_dynamic_color_unsupported">Chỉ hỗ trợ từ Android 12 trở lên</string>
+    <string name="settings_month_start_title">Ngày bắt đầu tháng</string>
+    <string name="settings_month_start_dialog_title">Chọn ngày bắt đầu tháng</string>
+    <string name="settings_month_start_value">Ngày %1$d</string>
+    <string name="settings_month_start_summary">%1$s · %2$s</string>
+    <string name="settings_month_start_cycle_first">Tính từ ngày 1 đến cuối tháng</string>
+    <string name="settings_month_start_cycle_custom">Tính từ ngày %1$d đến ngày %2$d tháng sau</string>
+    <string name="settings_default_wallet_title">Ví mặc định</string>
+    <string name="settings_default_wallet_dialog_title">Chọn ví mặc định</string>
+    <string name="settings_default_wallet_none">Chưa thiết lập</string>
+    <string name="settings_default_wallet_empty">Chưa có ví nào đang hoạt động</string>
+    <string name="settings_wallets_title">Quản lý ví</string>
+    <string name="settings_wallets_subtitle">Thêm, sửa ví, bí danh và số dư</string>
+    <string name="settings_categories_title">Quản lý danh mục</string>
+    <string name="settings_categories_subtitle">Tùy chỉnh danh mục thu chi và mục con</string>
+    <string name="settings_dialog_cancel">Đóng</string>
+    <string name="settings_error_save_failed">Không thể lưu cài đặt. Vui lòng thử lại.</string>
+    <string name="settings_dismiss_error_content_description">Đóng thông báo</string>
 </resources>
