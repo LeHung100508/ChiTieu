@@ -1,6 +1,7 @@
 package hung.lct.chitieu.feature.settings.wallets
 
 import app.cash.turbine.test
+import hung.lct.chitieu.core.data.repository.DefaultWalletManager
 import hung.lct.chitieu.core.data.repository.WalletRepository
 import hung.lct.chitieu.core.model.Money
 import hung.lct.chitieu.core.model.Wallet
@@ -38,7 +39,11 @@ class WalletsViewModelTest {
         Dispatchers.setMain(testDispatcher)
         walletRepository = FakeWalletRepository()
         userDataRepository = FakeUserDataRepository()
-        viewModel = WalletsViewModel(walletRepository, userDataRepository)
+        viewModel = WalletsViewModel(
+            walletRepository = walletRepository,
+            userDataRepository = userDataRepository,
+            defaultWalletManager = DefaultWalletManager(walletRepository, userDataRepository),
+        )
     }
 
     @After
@@ -282,7 +287,11 @@ class WalletsViewModelTest {
                 archived: Boolean,
             ): Unit = throw IOException("Simulated failure")
         }
-        val failingViewModel = WalletsViewModel(failingRepository, userDataRepository)
+        val failingViewModel = WalletsViewModel(
+            walletRepository = failingRepository,
+            userDataRepository = userDataRepository,
+            defaultWalletManager = DefaultWalletManager(failingRepository, userDataRepository),
+        )
 
         failingViewModel.uiState.test {
             val state = expectMostRecentItem()

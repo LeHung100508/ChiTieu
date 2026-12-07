@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import hung.lct.chitieu.core.data.di.ChiTieuDispatchers
 import hung.lct.chitieu.core.data.di.Dispatcher
+import hung.lct.chitieu.core.data.repository.DefaultWalletManager
 import hung.lct.chitieu.core.data.repository.UserDataRepository
 import hung.lct.chitieu.core.data.repository.WalletRepository
 import hung.lct.chitieu.core.model.Money
@@ -32,6 +33,7 @@ private const val DEFAULT_WALLET_COLOR = 0xFF1B6B4AL
 class OnboardingViewModel @Inject constructor(
     private val walletRepository: WalletRepository,
     private val userDataRepository: UserDataRepository,
+    private val defaultWalletManager: DefaultWalletManager,
     private val clock: Clock,
     @param:Dispatcher(ChiTieuDispatchers.Default) private val defaultDispatcher: CoroutineDispatcher,
 ) : ViewModel() {
@@ -133,7 +135,7 @@ class OnboardingViewModel @Inject constructor(
                 )
                 val walletId = walletRepository.upsertWallet(wallet)
                 createdWalletId = walletId
-                userDataRepository.setDefaultWalletId(walletId)
+                defaultWalletManager.setDefaultWallet(walletId)
                 userDataRepository.setOnboardingCompleted(true)
                 _uiState.update { it.copy(isSaving = false, isCompleted = true) }
             } catch (e: CancellationException) {

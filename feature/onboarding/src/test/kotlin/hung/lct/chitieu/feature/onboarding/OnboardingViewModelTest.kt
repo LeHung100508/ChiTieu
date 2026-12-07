@@ -1,6 +1,7 @@
 package hung.lct.chitieu.feature.onboarding
 
 import app.cash.turbine.test
+import hung.lct.chitieu.core.data.repository.DefaultWalletManager
 import hung.lct.chitieu.core.data.repository.UserDataRepository
 import hung.lct.chitieu.core.data.repository.WalletRepository
 import hung.lct.chitieu.core.model.Money
@@ -192,6 +193,7 @@ class OnboardingViewModelTest {
     ) = OnboardingViewModel(
         walletRepository = walletRepo,
         userDataRepository = userData,
+        defaultWalletManager = DefaultWalletManager(walletRepo, userData),
         clock = fixedClock,
         defaultDispatcher = testDispatcher,
     )

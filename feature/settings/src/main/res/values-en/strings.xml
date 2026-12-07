@@ -116,4 +116,40 @@
     <string name="categories_delete_dialog_message">Are you sure you want to delete %1$s? This action cannot be undone.</string>
     <string name="categories_delete_confirm">Delete</string>
     <string name="categories_delete_cancel">Cancel</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_navigate_back_content_description">Back</string>
+    <string name="settings_section_general">General</string>
+    <string name="settings_section_manage">Manage</string>
+    <string name="settings_language_title">Language</string>
+    <string name="settings_language_dialog_title">Choose language</string>
+    <string name="settings_language_system">Follow system</string>
+    <string name="settings_language_vi">Tiếng Việt</string>
+    <string name="settings_language_en">English</string>
+    <string name="settings_theme_title">Theme</string>
+    <string name="settings_theme_dialog_title">Choose theme mode</string>
+    <string name="settings_theme_system">Follow system</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_dynamic_color_title">Dynamic Color</string>
+    <string name="settings_dynamic_color_subtitle">Match accent colors to your wallpaper</string>
+    <string name="settings_dynamic_color_unsupported">Requires Android 12 or newer</string>
+    <string name="settings_month_start_title">Month start day</string>
+    <string name="settings_month_start_dialog_title">Choose month start day</string>
+    <string name="settings_month_start_value">Day %1$d</string>
+    <string name="settings_month_start_summary">%1$s · %2$s</string>
+    <string name="settings_month_start_cycle_first">From day 1 to the end of the month</string>
+    <string name="settings_month_start_cycle_custom">From day %1$d to day %2$d of next month</string>
+    <string name="settings_default_wallet_title">Default wallet</string>
+    <string name="settings_default_wallet_dialog_title">Choose default wallet</string>
+    <string name="settings_default_wallet_none">Not set</string>
+    <string name="settings_default_wallet_empty">No active wallets available</string>
+    <string name="settings_wallets_title">Manage wallets</string>
+    <string name="settings_wallets_subtitle">Add, edit wallets, aliases, and balances</string>
+    <string name="settings_categories_title">Manage categories</string>
+    <string name="settings_categories_subtitle">Customize expense and income categories</string>
+    <string name="settings_dialog_cancel">Close</string>
+    <string name="settings_error_save_failed">Could not save settings. Please try again.</string>
+    <string name="settings_dismiss_error_content_description">Dismiss error</string>
 </resources>
