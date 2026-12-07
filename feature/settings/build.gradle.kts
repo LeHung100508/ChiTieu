@@ -12,4 +12,10 @@ dependencies {
     implementation(project(":core:model"))
     implementation(project(":core:designsystem"))
     implementation(project(":core:ui"))
+    implementation(project(":core:data"))
+    implementation(libs.androidx.lifecycle.runtime.compose)
+    implementation(libs.androidx.hilt.lifecycle.viewmodel.compose)
+    implementation(libs.androidx.compose.ui)
+    testImplementation(project(":core:testing"))
+    testImplementation(libs.app.cash.turbine)
 }
