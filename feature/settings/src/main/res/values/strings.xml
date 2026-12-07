@@ -3,7 +3,7 @@
     <!-- Màn hình danh sách Ví -->
     <string name="wallets_title">Ví</string>
     <string name="wallets_navigate_back_content_description">Quay lại</string>
-    <string name="wallets_add">+ Thêm ví</string>
+    <string name="wallets_add">Thêm ví</string>
     <string name="wallets_default_badge">Mặc định</string>
     <string name="wallets_archived_section_title">Đã lưu trữ</string>
     <string name="wallets_empty_title">Chưa có ví nào</string>
@@ -54,7 +54,7 @@
     <string name="categories_navigate_back_content_description">Quay lại</string>
     <string name="categories_type_expense">Chi</string>
     <string name="categories_type_income">Thu</string>
-    <string name="categories_add">+ Thêm danh mục</string>
+    <string name="categories_add">Thêm danh mục</string>
     <string name="categories_hidden_badge">Đã ẩn</string>
     <string name="categories_empty_title">Chưa có danh mục nào</string>
     <string name="categories_empty_subtitle">Thêm danh mục để phân loại giao dịch thu chi.</string>

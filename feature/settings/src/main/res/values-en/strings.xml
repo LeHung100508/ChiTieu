@@ -3,7 +3,7 @@
     <!-- Wallets list screen -->
     <string name="wallets_title">Wallets</string>
     <string name="wallets_navigate_back_content_description">Navigate back</string>
-    <string name="wallets_add">+ Add wallet</string>
+    <string name="wallets_add">Add wallet</string>
     <string name="wallets_default_badge">Default</string>
     <string name="wallets_archived_section_title">Archived</string>
     <string name="wallets_empty_title">No wallets yet</string>
@@ -54,7 +54,7 @@
     <string name="categories_navigate_back_content_description">Navigate back</string>
     <string name="categories_type_expense">Expense</string>
     <string name="categories_type_income">Income</string>
-    <string name="categories_add">+ Add category</string>
+    <string name="categories_add">Add category</string>
     <string name="categories_hidden_badge">Hidden</string>
     <string name="categories_empty_title">No categories yet</string>
     <string name="categories_empty_subtitle">Add categories to organize your expenses and income.</string>

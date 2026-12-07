@@ -2,11 +2,11 @@ package hung.lct.chitieu.feature.settings.wallets
 
 import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AccountBox
-import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.AccountBalance
+import androidx.compose.material.icons.filled.AccountBalanceWallet
+import androidx.compose.material.icons.filled.CreditCard
+import androidx.compose.material.icons.filled.Savings
 import androidx.compose.material.icons.filled.ShoppingCart
-import androidx.compose.material.icons.filled.Star
 import androidx.compose.ui.graphics.vector.ImageVector
 import hung.lct.chitieu.feature.settings.R
 
@@ -27,11 +27,11 @@ internal data class WalletColorOption(
 )
 
 internal val walletIconOptions: List<WalletIconOption> = listOf(
-    WalletIconOption(DEFAULT_WALLET_ICON, R.string.wallets_icon_wallet, Icons.Default.AccountBox),
-    WalletIconOption("bank", R.string.wallets_icon_bank, Icons.Default.Home),
-    WalletIconOption("card", R.string.wallets_icon_card, Icons.Default.Star),
+    WalletIconOption(DEFAULT_WALLET_ICON, R.string.wallets_icon_wallet, Icons.Default.AccountBalanceWallet),
+    WalletIconOption("bank", R.string.wallets_icon_bank, Icons.Default.AccountBalance),
+    WalletIconOption("card", R.string.wallets_icon_card, Icons.Default.CreditCard),
     WalletIconOption("shopping", R.string.wallets_icon_shopping, Icons.Default.ShoppingCart),
-    WalletIconOption("savings", R.string.wallets_icon_savings, Icons.Default.Favorite),
+    WalletIconOption("savings", R.string.wallets_icon_savings, Icons.Default.Savings),
 )
 
 internal val walletColorOptions: List<WalletColorOption> = listOf(
@@ -44,4 +44,4 @@ internal val walletColorOptions: List<WalletColorOption> = listOf(
 
 internal fun walletIconVector(
     iconKey: String,
-): ImageVector = walletIconOptions.firstOrNull { it.key == iconKey }?.icon ?: Icons.Default.AccountBox
+): ImageVector = walletIconOptions.firstOrNull { it.key == iconKey }?.icon ?: Icons.Default.AccountBalanceWallet

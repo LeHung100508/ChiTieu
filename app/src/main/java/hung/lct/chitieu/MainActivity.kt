@@ -6,15 +6,10 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dagger.hilt.android.AndroidEntryPoint
 import hung.lct.chitieu.core.designsystem.theme.ChiTieuTheme
@@ -48,15 +43,7 @@ class MainActivity : AppCompatActivity() {
                         if (!onboardingCompleted) {
                             OnboardingRoute(onCompleted = {})
                         } else {
-                            Scaffold(Modifier.fillMaxSize()) { contentPadding ->
-                                Column(
-                                    Modifier
-                                        .fillMaxSize()
-                                        .padding(contentPadding),
-                                ) {
-                                    Text(stringResource(R.string.app_name))
-                                }
-                            }
+                            TempAppContent()
                         }
                     }
                 }
